@@ -1,0 +1,1101 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta name="robots" content="noindex,nofollow">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>MAXIDERM – brodawka zasycha i sama odpada | Płatność przy odbiorze</title>
+<meta name="description" content="MAXIDERM – aplikator z kulką ze stali nierdzewnej na brodawki, kurzajki i papillomy. Bez bólu i blizn. 74 zł, płatność przy odbiorze, dostawa 2–3 dni robocze.">
+<meta name="theme-color" content="#14283A">
+<meta property="og:type" content="website">
+<meta property="og:title" content="MAXIDERM – brodawka zasycha i sama odpada">
+<meta property="og:description" content="Szyja, pachy, pod biustem, twarz. Delikatnie, w domu, bez bólu i blizn. Płatność przy odbiorze.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%230E6F73'/%3E%3Cpath d='M16 6c4.5 5.4 7.5 9.4 7.5 13.2a7.5 7.5 0 0 1-15 0C8.5 15.4 11.5 11.4 16 6z' fill='%23fff'/%3E%3C/svg%3E">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://static.tildacdn.net">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;0,800;1,500&amp;display=swap">
+<link rel="preload" as="image" href="img/mx-hero.webp" type="image/webp">
+
+<script>
+/* Анимации появления включаются, только если человек не просил уменьшить движение. */
+(function(){try{if(window.matchMedia&&matchMedia('(prefers-reduced-motion: no-preference)').matches&&'IntersectionObserver' in window){document.documentElement.classList.add('mo')}}catch(e){}})();
+</script>
+
+<!--
+  PROGRAMISTA: Meta Pixel. В прототипе выключен (весь блок закомментирован), чтобы прототип не слал события.
+  Номера пикселей — из описи текущего сайта: 1444521927225320 и 1404380998408334.
+  Перед запуском сверить с кодом текущей страницы maxiderm-polska.shop (DevTools, поиск fbq('init').
+  Подключить на всех страницах, включая страницу «спасибо».
+  PageView — при загрузке любой страницы (строка fbq('track','PageView') ниже).
+  InitiateCheckout и Lead — см. функцию track() в скрипте внизу страницы.
+  Событие, на которое сейчас оптимизированы группы MAXIDERM (Lead / Purchase / своё), уточнить у Вадима:
+  новый сайт должен слать то же событие с тем же именем.
+  Если на старом сайте есть Conversions API — передавать на сервер то же event_id (скрытое поле event_id) для дедупликации.
+
+<script>
+!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
+fbq('init', '1444521927225320');
+fbq('init', '1404380998408334');
+fbq('track', 'PageView');
+</script>
+<noscript><img height="1" width="1" style="display:none" alt="" src="https://www.facebook.com/tr?id=1444521927225320&amp;ev=PageView&amp;noscript=1"></noscript>
+-->
+<style>
+/* ===== Токены. Палитра — от упаковки: сталь-голубой и бирюза, тёплый светлый фон, тёмно-синий текст.
+   Один акцент — тёплый оранжевый, только кнопки заказа и метки акции. =====
+   Скругления: кнопки — пилюля; карточки — 20–28px; поля — 14px; метки — 8px. */
+:root{
+  --bg:#FBF8F4;          /* фон колонки, тёплый фарфор */
+  --page:#EDF1F3;        /* фон по краям на компьютере */
+  --surface:#FFFFFF;
+  --ink:#14283A;         /* основной текст */
+  --ink-2:#435769;       /* второстепенный текст */
+  --ink-3:#5E6F7E;       /* мелкие пояснения, зачёркнутые цены */
+  --steel:#5B87A8;
+  --steel-50:#EDF3F7;
+  --steel-100:#DCE7EF;
+  --teal:#178C90;
+  --teal-ink:#0E6F73;
+  --teal-50:#E5F2F1;
+  --cta-a:#E8653A;       /* кнопка: верх градиента */
+  --cta-b:#CC4720;       /* кнопка: низ градиента */
+  --cta-deep:#C4431E;    /* метки акции с мелким белым текстом */
+  --star:#EFA22B;
+  --ok:#2E9E62;
+  --err:#B8342A;
+  --line:rgba(20,40,58,.11);
+  --shadow-sm:0 1px 2px rgba(20,40,58,.05),0 8px 22px -14px rgba(20,40,58,.32);
+  --shadow-md:0 2px 6px rgba(20,40,58,.05),0 24px 48px -28px rgba(20,40,58,.42);
+  --ease:cubic-bezier(.16,1,.3,1);
+  --col:540px;
+  --px:16px;
+}
+@media (min-width:400px){:root{--px:20px}}
+@media (min-width:600px){:root{--px:28px}}
+
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%;scroll-behavior:smooth}
+html.lock{overflow:hidden}
+body{margin:0;font-family:"Plus Jakarta Sans",system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;font-size:17px;line-height:1.55;color:var(--ink);background:var(--page);-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}
+img{max-width:100%;height:auto;display:block}
+h1,h2,h3{margin:0;font-weight:800;letter-spacing:-.02em;line-height:1.12;overflow-wrap:break-word;text-wrap:balance}
+p{margin:0;text-wrap:pretty}
+ul,ol{margin:0;padding:0;list-style:none}
+button{font:inherit;color:inherit}
+a{color:var(--teal-ink)}
+s{text-decoration-thickness:2px;text-decoration-color:rgba(94,111,126,.75)}
+:focus-visible{outline:3px solid rgba(23,140,144,.55);outline-offset:3px}
+.sr{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+.ic{width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.nb{white-space:nowrap}
+
+/* ===== Колонка. На телефоне — во всю ширину; на компьютере — по центру, спокойный фон по краям. ===== */
+.page{position:relative;width:100%;max-width:var(--col);margin:0 auto;background:var(--bg);isolation:isolate}
+@media (min-width:600px){
+  body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
+    background:
+      radial-gradient(900px 700px at 8% 6%,rgba(91,135,168,.16),transparent 62%),
+      radial-gradient(800px 700px at 94% 92%,rgba(23,140,144,.12),transparent 60%),
+      radial-gradient(700px 600px at 92% 8%,rgba(232,101,58,.06),transparent 60%),
+      var(--page)}
+  .page{box-shadow:0 0 0 1px rgba(20,40,58,.05),0 40px 120px -50px rgba(20,40,58,.45)}
+}
+
+/* ===== Полоса вверху ===== */
+.topbar{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:2px 16px;min-height:32px;padding:6px 10px;background:var(--ink);color:#EEF3F6;font-size:13px;font-weight:600;line-height:1.25;text-align:center}
+.topbar span{display:inline-flex;align-items:center;gap:6px;white-space:nowrap}
+.topbar .ic{display:none;width:15px;height:15px;color:#8FD3D1}
+@media (min-width:400px){.topbar .ic{display:block}}
+
+/* ===== Первый экран ===== */
+.hero{padding:12px var(--px) 0;background:linear-gradient(180deg,#EEF3F5 0,var(--bg) 260px)}
+.hv{position:relative;display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1fr) 20px minmax(0,1fr);gap:6px;align-items:center;padding:7px 10px 7px 6px;border-radius:22px;
+  background:radial-gradient(90% 120% at 0% 100%,rgba(91,135,168,.22),transparent 60%),linear-gradient(155deg,#F4F8FA 0%,#EAF2F5 55%,#F6EFE9 100%);
+  box-shadow:inset 0 0 0 1px rgba(255,255,255,.8),0 14px 32px -22px rgba(20,40,58,.45)}
+.hv-prod{position:relative}
+.hv-prod::after{content:"";position:absolute;left:8%;right:8%;bottom:-3px;height:12px;border-radius:50%;background:radial-gradient(closest-side,rgba(20,40,58,.28),transparent);z-index:-1}
+.hv-prod img{width:100%;height:auto}
+.ba-wrap{position:relative;padding-bottom:4px}
+.ba{position:relative;aspect-ratio:1;border-radius:50%;overflow:hidden;background:#E9D3C6;box-shadow:0 0 0 3px #fff,0 10px 22px -12px rgba(20,40,58,.55);-webkit-mask-image:-webkit-radial-gradient(white,black)}
+.ba img{position:absolute;max-width:none;width:323.08%;height:auto;top:-109.6%}
+.ba--przed img{left:-30.77%}
+.ba--po img{left:-192.31%}
+.ba-tag{position:absolute;left:50%;bottom:-4px;transform:translateX(-50%);padding:3px 9px;border-radius:999px;background:#fff;color:var(--ink);font-size:12px;font-weight:800;letter-spacing:.06em;line-height:1.2;box-shadow:0 2px 8px -2px rgba(20,40,58,.3)}
+.ba-tag--po{background:var(--teal-ink);color:#fff}
+.hv-arrow{display:grid;place-items:center;width:20px;height:20px;border-radius:50%;background:#fff;color:var(--teal-ink);box-shadow:0 2px 6px -2px rgba(20,40,58,.3)}
+.hv-arrow .ic{width:12px;height:12px;stroke-width:2.4}
+
+.rating{display:flex;align-items:center;flex-wrap:wrap;gap:2px 6px;margin-top:12px;font-size:14px;line-height:20px;color:var(--ink-2)}
+.rating .brand{font-weight:800;letter-spacing:.06em;color:var(--ink)}
+.stars{display:inline-flex;gap:1px;color:var(--star)}
+.stars .ic{width:14px;height:14px}
+.rating b{color:var(--ink);font-weight:700}
+
+.hero h1{margin-top:6px;font-size:clamp(28px,8vw,38px);line-height:1.08;letter-spacing:-.03em}
+.hero h1 em{font-style:normal;color:var(--teal-ink)}
+.hero-sub{margin-top:8px;font-size:16px;line-height:1.4;color:var(--ink-2)}
+
+.price{display:flex;align-items:center;gap:10px;margin-top:12px;min-height:44px}
+.price s{font-size:18px;font-weight:600;color:var(--ink-3)}
+.price strong{font-size:40px;font-weight:800;letter-spacing:-.035em;line-height:1}
+.badge{display:inline-block;padding:5px 8px;border-radius:8px;background:var(--cta-deep);color:#fff;font-size:15px;font-weight:800;line-height:1.1;transform:rotate(-4deg);box-shadow:0 6px 14px -8px rgba(196,67,30,.9)}
+.price-2{font-size:15px;line-height:22px;color:var(--ink-2)}
+.price-2 b{color:var(--ink)}
+
+/* ===== Кнопка заказа: одна на всю страницу ===== */
+.cta{position:relative;isolation:isolate;overflow:hidden;display:grid;grid-template-columns:36px minmax(0,1fr) 36px;align-items:center;gap:8px;width:100%;min-height:56px;margin:0;padding:8px 10px;border:0;border-radius:999px;cursor:pointer;
+  background:linear-gradient(180deg,var(--cta-a) 0%,var(--cta-b) 100%);color:#fff;font-size:19px;font-weight:800;letter-spacing:.03em;line-height:1.1;text-transform:uppercase;text-align:center;text-shadow:0 1px 0 rgba(110,30,5,.22);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.28),inset 0 -2px 0 rgba(90,20,0,.12),0 12px 26px -12px rgba(204,71,32,.75);
+  transition:transform .18s var(--ease),box-shadow .3s var(--ease),filter .2s var(--ease);-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+.cta>span{grid-column:2}
+.cta-ic{grid-column:3;display:grid;place-items:center;width:36px;height:36px;border-radius:50%;background:rgba(255,255,255,.2);transition:transform .35s var(--ease)}
+.cta-ic .ic{width:18px;height:18px;stroke-width:2.4}
+.cta::after{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:linear-gradient(105deg,transparent 35%,rgba(255,255,255,.34) 50%,transparent 65%);transform:translateX(-130%)}
+@media (hover:hover){
+  .cta:hover{filter:brightness(1.05);box-shadow:inset 0 1px 0 rgba(255,255,255,.3),inset 0 -2px 0 rgba(90,20,0,.12),0 16px 30px -12px rgba(204,71,32,.85)}
+  .cta:hover .cta-ic{transform:translateX(3px)}
+}
+.cta:active{transform:scale(.98)}
+.cta[disabled]{cursor:progress;filter:saturate(.75) brightness(.97)}
+html.mo .cta--shine::after{animation:shine 5.5s var(--ease) 1.4s infinite}
+@keyframes shine{0%{transform:translateX(-130%)}22%,100%{transform:translateX(130%)}}
+.hero .cta{margin-top:12px}
+
+.notes{display:grid;gap:7px;margin-top:14px;font-size:14.5px;line-height:1.35;color:var(--ink-2)}
+.notes li{display:flex;align-items:center;gap:9px}
+.notes .ic{width:18px;height:18px;color:var(--teal-ink)}
+.notes b{color:var(--ink);font-weight:700}
+.dot{position:relative;flex:none;width:9px;height:9px;margin:0 4px 0 5px;border-radius:50%;background:var(--ok)}
+.dot::after{content:"";position:absolute;inset:-5px;border-radius:50%;border:2px solid var(--ok);opacity:0}
+html.mo .dot::after{animation:pulse 1.9s cubic-bezier(.2,.6,.35,1) infinite}
+@keyframes pulse{0%{transform:scale(.35);opacity:.75}100%{transform:scale(1.25);opacity:0}}
+
+/* ===== Секции ===== */
+.sec{padding:56px var(--px) 0}
+.sec-h{font-size:clamp(25px,6.9vw,31px)}
+.lead{margin-top:12px;font-size:17px;color:var(--ink-2)}
+
+/* Профессиональное средство: 4 пункта */
+.pro{padding-top:36px}
+.pro h2{font-size:clamp(22px,6vw,26px)}
+.ben{display:grid;gap:14px;margin-top:18px}
+.ben li{display:grid;grid-template-columns:30px minmax(0,1fr);gap:12px;align-items:start;font-size:16.5px;line-height:1.45;color:var(--ink-2)}
+.ben b{color:var(--ink);font-weight:700}
+.chk{display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--teal-50);color:var(--teal-ink)}
+.chk .ic{width:16px;height:16px;stroke-width:2.6}
+.hq{display:grid;grid-template-columns:78px minmax(0,1fr);gap:14px;align-items:center;margin:22px 0 0;padding:10px 14px 10px 10px;border-radius:22px;background:var(--surface);box-shadow:var(--shadow-sm)}
+.hq img{width:78px;height:78px;object-fit:cover;border-radius:16px}
+.hq p{font-size:15.5px;line-height:1.45;font-style:italic;font-weight:500;color:var(--ink)}
+.hq cite{display:block;margin-top:5px;font-size:14px;font-style:normal;font-weight:700;color:var(--ink-2)}
+
+/* Зоны 2×2 */
+.zones{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:22px}
+.zone{padding:16px 14px 18px;border-radius:22px;background:var(--steel-50)}
+.zone:nth-child(2),.zone:nth-child(3){background:var(--teal-50)}
+.zone-ic{display:grid;place-items:center;width:46px;height:46px;border-radius:15px;background:var(--surface);color:var(--teal-ink);box-shadow:0 6px 14px -10px rgba(20,40,58,.45)}
+.zone-ic .ic{width:24px;height:24px;stroke-width:1.6}
+.zone h3{margin-top:14px;font-size:18px}
+.zone p{margin-top:4px;font-size:15px;line-height:1.4;color:var(--ink-2)}
+
+/* Виды наростов 3×2: фото вырезаны из сетки текущего сайта, подписи — вёрсткой */
+.types{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px 10px;margin-top:22px}
+.type{margin:0}
+.type-img{position:relative;aspect-ratio:380/270;overflow:hidden;border-radius:14px;background:#EBD9CD;box-shadow:0 8px 18px -14px rgba(20,40,58,.6);-webkit-mask-image:-webkit-radial-gradient(white,black)}
+.type-img img{position:absolute;max-width:none;width:404.21%;height:auto}
+.t1 img{left:-14.21%;top:-19.07%}
+.t2 img{left:-148.29%;top:-19.07%}
+.t3 img{left:-284.74%;top:-19.07%}
+.t4 img{left:-15.79%;top:-188.15%}
+.t5 img{left:-148.42%;top:-188.15%}
+.t6 img{left:-284.34%;top:-188.15%}
+.type figcaption{margin-top:8px;font-size:14px;font-weight:700;line-height:1.25;text-align:center;overflow-wrap:break-word}
+
+/* Как применять: 3 шага */
+.steps{position:relative;margin-top:24px}
+.step{position:relative;display:grid;grid-template-columns:54px minmax(0,1fr);gap:16px;padding-bottom:24px}
+.step:last-child{padding-bottom:0}
+.step:not(:last-child)::before{content:"";position:absolute;left:26px;top:62px;bottom:6px;width:2px;border-radius:2px;background:linear-gradient(var(--steel-100),rgba(220,231,239,0))}
+.step-ic{position:relative;display:grid;place-items:center;width:54px;height:54px;border-radius:18px;background:var(--surface);color:var(--teal-ink);box-shadow:var(--shadow-sm)}
+.step-ic .ic{width:26px;height:26px;stroke-width:1.6}
+.step-n{position:absolute;top:-7px;right:-7px;display:grid;place-items:center;width:24px;height:24px;border-radius:50%;background:var(--ink);color:#fff;font-size:12px;font-weight:800;box-shadow:0 0 0 3px var(--bg)}
+.step h3{margin-top:4px;font-size:18px;line-height:1.25}
+.step p{margin-top:5px;font-size:16px;line-height:1.5;color:var(--ink-2)}
+
+/* Почему работает: панель-лоток */
+.tray{padding:6px;border-radius:30px;background:linear-gradient(170deg,#E3EDF3 0%,#E4F0EE 100%);box-shadow:inset 0 0 0 1px rgba(255,255,255,.6)}
+.tray-in{padding:28px 16px 16px;border-radius:24px;background:linear-gradient(180deg,rgba(255,255,255,.55),rgba(255,255,255,.2));box-shadow:inset 0 1px 0 rgba(255,255,255,.9)}
+.tray-in .sec-h{padding:0 4px}
+.mlist{display:grid;gap:10px;margin-top:22px}
+.mitem{padding:16px 16px 18px;border-radius:20px;background:var(--surface);box-shadow:0 1px 0 rgba(255,255,255,1) inset,0 10px 24px -18px rgba(20,40,58,.45)}
+.mitem-h{display:grid;grid-template-columns:42px minmax(0,1fr);gap:12px;align-items:center}
+.mitem-ic{display:grid;place-items:center;width:42px;height:42px;border-radius:14px;background:var(--teal-50);color:var(--teal-ink)}
+.mitem-ic .ic{width:22px;height:22px}
+.mitem:nth-child(even) .mitem-ic{background:var(--steel-50);color:#3E6E92}
+.mitem h3{font-size:17px;line-height:1.3;letter-spacing:-.01em}
+.mitem p{margin-top:10px;font-size:15.5px;line-height:1.55;color:var(--ink-2)}
+
+/* Кабинет или дом */
+.cmp{width:100%;margin-top:22px;border-collapse:separate;border-spacing:0;table-layout:fixed;font-size:15px;line-height:1.4}
+.cmp col.c-l{width:24%}
+.cmp th,.cmp td{padding:12px 10px;text-align:left;vertical-align:top;overflow-wrap:break-word}
+.cmp thead th{vertical-align:bottom;font-size:15px;font-weight:800;line-height:1.25}
+.cmp thead th.c-g{color:var(--ink-2);font-weight:700}
+.cmp thead th.c-m{border-radius:18px 18px 0 0;background:var(--teal-50);color:var(--teal-ink)}
+.cmp thead th.c-m img{width:auto;height:44px;margin-bottom:8px}
+.cmp tbody th{font-size:13px;font-weight:800;letter-spacing:.03em;color:var(--ink-3);text-transform:uppercase;padding-left:0}
+.cmp tbody td{border-top:1px solid var(--line);color:var(--ink-2)}
+.cmp tbody tr:first-child td,.cmp tbody tr:first-child th{border-top:0}
+.cmp tbody td.c-m{background:var(--teal-50);color:var(--ink);font-weight:700;border-top-color:rgba(14,111,115,.14)}
+.cmp tbody tr:last-child td.c-m{border-radius:0 0 18px 18px}
+.foot-note{margin-top:14px;font-size:13px;line-height:1.45;color:var(--ink-3)}
+.sec .cta{margin-top:22px}
+
+/* Эксперт */
+.exp{margin-top:20px;padding:6px;border-radius:28px;background:var(--steel-50);box-shadow:inset 0 0 0 1px rgba(20,40,58,.05)}
+.exp-in{padding:18px 18px 20px;border-radius:22px;background:var(--surface);box-shadow:inset 0 1px 0 #fff,var(--shadow-sm)}
+.exp-who{display:grid;grid-template-columns:86px minmax(0,1fr);gap:14px;align-items:center}
+.exp-who img{width:86px;height:86px;object-fit:cover;border-radius:20px;background:#E9EEF1}
+.exp-who p{font-size:15px;line-height:1.4;color:var(--ink-2)}
+.exp-who b{display:block;color:var(--ink);font-size:17px;font-weight:800}
+.exp-q{position:relative;margin:16px 0 0;padding-top:4px;font-size:16.5px;line-height:1.6;color:var(--ink)}
+.exp-q .ic{display:block;width:28px;height:28px;margin-bottom:6px;color:var(--teal);stroke:none;fill:currentColor}
+
+/* Отзывы */
+.revs{display:grid;gap:14px;margin-top:22px}
+.rev{padding:8px 8px 18px;border-radius:24px;background:var(--surface);box-shadow:var(--shadow-sm)}
+.rev-img{width:100%;aspect-ratio:2/1;object-fit:cover;border-radius:18px;background:#EBDDD3}
+.rev-h{margin:14px 10px 0;font-size:16px;color:var(--ink-2)}
+.rev-h b{color:var(--ink);font-weight:800}
+.rev p{margin:6px 10px 0;font-size:16px;line-height:1.55;color:var(--ink-2)}
+.rev-note{margin-top:14px;font-size:13px;line-height:1.4;color:var(--ink-3);text-align:center}
+
+/* Выбор набора */
+.sets{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:34px;align-items:stretch}
+.set{position:relative;display:flex;flex-direction:column;padding:28px 12px 16px;border-radius:22px;background:var(--surface);cursor:pointer;-webkit-tap-highlight-color:transparent;
+  box-shadow:0 0 0 1.5px var(--line),var(--shadow-sm);transition:box-shadow .3s var(--ease),transform .2s var(--ease)}
+.set:active{transform:scale(.985)}
+.set input{position:absolute;opacity:0;width:1px;height:1px;pointer-events:none}
+.set:focus-within{outline:3px solid rgba(23,140,144,.45);outline-offset:3px}
+.set.is-sel{box-shadow:0 0 0 2.5px var(--teal),0 18px 34px -20px rgba(23,140,144,.75)}
+.set--top{box-shadow:0 0 0 1.5px rgba(14,111,115,.45),var(--shadow-sm)}
+.set-flag{position:absolute;top:0;left:50%;transform:translate(-50%,-55%);width:max-content;max-width:calc(100% - 12px);padding:5px 9px;border-radius:9px;background:var(--teal-ink);color:#fff;font-size:12px;font-weight:800;letter-spacing:.04em;line-height:1.25;text-align:center;box-shadow:0 6px 14px -8px rgba(14,111,115,.9)}
+.set-media{position:relative;display:flex;justify-content:center;align-items:flex-end;height:96px}
+.set-media img{width:auto;height:92px}
+.set-media img+img{margin-left:-22px;transform:translateY(-3px) rotate(7deg)}
+.set-radio{position:absolute;top:-14px;right:-2px;display:grid;place-items:center;width:26px;height:26px;border-radius:50%;border:2px solid #C3CFD8;background:#fff;color:#fff;transition:background .2s,border-color .2s}
+.set-radio .ic{width:14px;height:14px;stroke-width:3;opacity:0;transform:scale(.6);transition:opacity .2s,transform .3s var(--ease)}
+.set.is-sel .set-radio{background:var(--teal);border-color:var(--teal)}
+.set.is-sel .set-radio .ic{opacity:1;transform:none}
+.set-name{margin-top:12px;font-size:16px;font-weight:700}
+.set-price{display:flex;flex-wrap:wrap;align-items:baseline;gap:0 8px;margin-top:2px}
+.set-price b{font-size:30px;font-weight:800;letter-spacing:-.03em;line-height:1.1}
+.set-price s{font-size:15px;font-weight:600;color:var(--ink-3)}
+.set-extra{margin-top:8px;font-size:14px;line-height:1.4;color:var(--ink-2)}
+.set-extra b{color:var(--teal-ink)}
+.set-extra+.set-extra{margin-top:4px}
+.under{margin-top:12px;font-size:15px;line-height:1.4;color:var(--ink-2);text-align:center}
+
+/* Как проходит заказ */
+.flow{display:grid;gap:6px;margin-top:22px;padding:6px;border-radius:28px;background:var(--steel-50);box-shadow:inset 0 0 0 1px rgba(20,40,58,.04)}
+.flow li{display:grid;grid-template-columns:46px minmax(0,1fr);gap:14px;align-items:center;padding:14px;border-radius:22px;background:var(--surface);font-size:16px;line-height:1.45;color:var(--ink)}
+.flow-ic{position:relative;display:grid;place-items:center;width:46px;height:46px;border-radius:15px;background:var(--teal-50);color:var(--teal-ink)}
+.flow-ic .ic{width:23px;height:23px}
+.flow-ic i{position:absolute;top:-6px;left:-6px;display:grid;place-items:center;width:22px;height:22px;border-radius:50%;background:var(--ink);color:#fff;font-size:12px;font-style:normal;font-weight:800;box-shadow:0 0 0 3px #fff}
+
+/* Вопросы */
+.faq{display:grid;gap:8px;margin-top:22px}
+.faq details{border-radius:20px;background:var(--surface);box-shadow:0 0 0 1px var(--line)}
+.faq details[open]{box-shadow:0 0 0 1px rgba(23,140,144,.3),var(--shadow-sm)}
+.faq summary{display:grid;grid-template-columns:minmax(0,1fr) 30px;gap:12px;align-items:center;min-height:56px;padding:14px 14px 14px 18px;font-size:16.5px;font-weight:700;line-height:1.35;cursor:pointer;list-style:none;-webkit-tap-highlight-color:transparent}
+.faq summary::-webkit-details-marker{display:none}
+.faq-ic{display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--steel-50);color:var(--ink);transition:transform .35s var(--ease),background .2s}
+.faq-ic .ic{width:16px;height:16px;stroke-width:2.2}
+.faq details[open] .faq-ic{transform:rotate(180deg);background:var(--teal-50);color:var(--teal-ink)}
+.faq-a{padding:0 18px 18px;font-size:16px;line-height:1.55;color:var(--ink-2)}
+.faq-a p+p{margin-top:10px}
+.faq-a .safe{font-size:14px;line-height:1.45;color:var(--ink-3)}
+html.mo .faq details[open] .faq-a{animation:faqIn .4s var(--ease)}
+@keyframes faqIn{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
+
+/* Финальная кнопка */
+.final{position:relative;overflow:hidden;padding:26px 18px 22px;border-radius:30px;
+  background:radial-gradient(110% 80% at 100% 0%,rgba(23,140,144,.16),transparent 60%),linear-gradient(180deg,#F0F5F7 0%,#F6EFE8 100%);
+  box-shadow:inset 0 0 0 1px rgba(255,255,255,.8),var(--shadow-md);-webkit-mask-image:-webkit-radial-gradient(white,black)}
+.final-top{display:grid;grid-template-columns:minmax(0,1fr) 84px;gap:12px;align-items:center}
+.final-top img{width:84px;height:auto;filter:drop-shadow(0 12px 14px rgba(20,40,58,.22))}
+@media (max-width:359px){.final-top{grid-template-columns:minmax(0,1fr) 60px}.final-top img{width:60px}}
+.final h2{font-size:clamp(24px,6.6vw,30px)}
+.final-prices{margin-top:10px;font-size:16px;font-weight:600;color:var(--ink-2)}
+.final-prices b{color:var(--ink);font-weight:800}
+.final .cta{margin-top:18px}
+.final-notes{display:grid;gap:8px;margin-top:14px;font-size:14.5px;line-height:1.4;color:var(--ink-2)}
+.final-notes li{display:flex;align-items:center;gap:9px}
+.final-notes .ic{width:18px;height:18px;color:var(--teal-ink)}
+
+/* Подвал */
+.foot{height:calc(48px + env(safe-area-inset-bottom))}
+.todo{display:inline-block;padding:1px 6px;border:1px dashed #D9A93C;border-radius:6px;background:#FFF6DC;color:#7A5200;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:12px;font-weight:600;line-height:1.5;vertical-align:1px;overflow-wrap:anywhere}
+
+/* Страница «спасибо» (в прототипе — внутри этой же страницы) */
+.thanks{min-height:62svh;padding:56px var(--px) 24px;text-align:center}
+.thanks:focus{outline:none}
+.thanks-ic{display:grid;place-items:center;width:76px;height:76px;margin:0 auto;border-radius:50%;background:var(--teal-50);color:var(--teal-ink);box-shadow:0 0 0 8px rgba(229,242,241,.5)}
+.thanks-ic .ic{width:38px;height:38px;stroke-width:2.4}
+.thanks h2{margin-top:22px;font-size:clamp(25px,7vw,32px)}
+.thanks-sum{display:inline-block;margin-top:18px;padding:12px 16px;border-radius:16px;background:var(--surface);box-shadow:0 0 0 1px var(--line);font-size:16px;font-weight:600}
+.thanks-sum b{font-weight:800}
+.thanks p.t{margin-top:16px;font-size:16.5px;color:var(--ink-2)}
+html.mo .thanks:not([hidden]) .thanks-ic{animation:pop .6s var(--ease) both}
+@keyframes pop{from{opacity:0;transform:scale(.6)}to{opacity:1;transform:none}}
+
+/* ===== Липкая кнопка ===== */
+.sticky{position:fixed;left:0;right:0;bottom:0;z-index:30;width:100%;max-width:var(--col);margin:0 auto;padding:10px var(--px) calc(8px + env(safe-area-inset-bottom));
+  background:rgba(251,248,244,.9);-webkit-backdrop-filter:blur(14px) saturate(1.4);backdrop-filter:blur(14px) saturate(1.4);border-top:1px solid var(--line);
+  transform:translateY(110%);visibility:hidden;transition:transform .4s var(--ease),visibility 0s linear .4s}
+.sticky.is-on{transform:none;visibility:visible;transition:transform .45s var(--ease),visibility 0s}
+.sticky .cta{min-height:52px}
+.sticky-note{margin-top:5px;font-size:13px;font-weight:600;line-height:1.3;color:var(--ink-2);text-align:center}
+@media (min-width:600px){.sticky{border-radius:22px 22px 0 0;border:1px solid var(--line);border-bottom:0}}
+
+/* ===== Окно заказа ===== */
+.order{position:fixed;inset:0;width:100%;height:100%;max-width:none;max-height:none;margin:0;padding:0;border:0;background:transparent;color:var(--ink);overflow:hidden}
+.order[open]{display:flex;align-items:center;justify-content:center}
+.order::backdrop{background:rgba(14,30,44,.55)}
+.sheet{position:relative;width:100%;height:100%;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;background:var(--bg);padding:0 var(--px) calc(28px + env(safe-area-inset-bottom))}
+@media (min-width:600px){
+  .order{background:rgba(14,30,44,.55)}
+  .order::backdrop{background:transparent}
+  .sheet{width:min(540px,calc(100% - 48px));height:auto;max-height:calc(100% - 48px);border-radius:28px;box-shadow:0 40px 100px -30px rgba(10,25,40,.6)}
+}
+html.mo .order[open] .sheet{animation:sheetIn .45s var(--ease)}
+@keyframes sheetIn{from{opacity:0;transform:translateY(28px)}to{opacity:1;transform:none}}
+.sheet-x{position:sticky;top:0;z-index:3;height:0}
+.sheet-x button{position:absolute;top:10px;right:-6px;display:grid;place-items:center;width:44px;height:44px;border:0;border-radius:50%;background:rgba(255,255,255,.94);color:var(--ink);cursor:pointer;box-shadow:0 0 0 1px var(--line),0 6px 16px -8px rgba(20,40,58,.45)}
+.sheet-x .ic{width:20px;height:20px;stroke-width:2.2}
+.sheet-head{padding:22px 46px 0 0}
+.promo1{font-size:13px;font-weight:800;letter-spacing:.06em;color:var(--cta-deep)}
+.promo2{margin-top:4px;font-size:clamp(20px,5.8vw,24px);font-weight:800;letter-spacing:-.02em;line-height:1.15}
+.stock{margin-top:12px;height:10px;border-radius:999px;background:#E3E8EC;overflow:hidden}
+.stock span{display:block;width:18%;height:100%;border-radius:inherit;background:linear-gradient(90deg,var(--cta-a),var(--cta-b))}
+.pay-note{display:flex;align-items:center;gap:8px;margin-top:12px;font-size:15px;font-weight:700;color:var(--teal-ink)}
+.pay-note .ic{width:19px;height:19px}
+
+.order fieldset{min-width:0;margin:20px 0 0;padding:0;border:0}
+.order legend{padding:0;font-size:16px;font-weight:800}
+.opt{position:relative;display:grid;grid-template-columns:58px minmax(0,1fr) 26px;gap:12px;align-items:center;margin-top:12px;padding:14px 12px 14px 10px;border-radius:20px;background:var(--surface);cursor:pointer;-webkit-tap-highlight-color:transparent;
+  box-shadow:0 0 0 1.5px var(--line);transition:box-shadow .3s var(--ease),transform .2s var(--ease)}
+.opt:active{transform:scale(.99)}
+.opt input{position:absolute;opacity:0;width:1px;height:1px;pointer-events:none}
+.opt:focus-within{outline:3px solid rgba(23,140,144,.45);outline-offset:2px}
+.opt.is-sel{box-shadow:0 0 0 2.5px var(--teal),0 14px 28px -20px rgba(23,140,144,.8)}
+.opt--top{margin-top:22px;padding-top:20px}
+.opt-flag{position:absolute;top:0;left:12px;transform:translateY(-50%);padding:3px 9px;border-radius:8px;background:var(--teal-ink);color:#fff;font-size:12px;font-weight:800;letter-spacing:.05em;line-height:1.3}
+.opt-media{display:flex;justify-content:center;align-items:center;height:62px}
+.opt-media img{width:auto;height:58px}
+.opt-media img+img{margin-left:-16px;transform:rotate(7deg)}
+.opt-t{font-size:17px;font-weight:800;line-height:1.3}
+.opt-t s{margin-left:4px;font-size:14px;font-weight:600;color:var(--ink-3)}
+.opt-s{margin-top:3px;font-size:14px;line-height:1.4;color:var(--ink-2)}
+.opt-s b{color:var(--teal-ink)}
+.opt-radio{display:grid;place-items:center;width:26px;height:26px;border-radius:50%;border:2px solid #C3CFD8;background:#fff;color:#fff;transition:background .2s,border-color .2s}
+.opt-radio .ic{width:14px;height:14px;stroke-width:3;opacity:0;transform:scale(.6);transition:opacity .2s,transform .3s var(--ease)}
+.opt.is-sel .opt-radio{background:var(--teal);border-color:var(--teal)}
+.opt.is-sel .opt-radio .ic{opacity:1;transform:none}
+
+.details{margin-top:22px}
+html.mo .details.appear{animation:sheetIn .5s var(--ease)}
+.fields{display:grid;gap:14px}
+.row2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;align-items:end}
+.row-pc{grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr)}
+.f{min-width:0}
+.f label{display:block;margin-bottom:6px;font-size:14px;font-weight:700;line-height:1.3;color:var(--ink)}
+.f label span{font-weight:500;color:var(--ink-3)}
+.in{display:block;width:100%;height:52px;margin:0;padding:0 14px;border:1.5px solid #C6D1DA;border-radius:14px;background:var(--surface);color:var(--ink);font-family:inherit;font-size:17px;font-weight:500;line-height:1.2;-webkit-appearance:none;appearance:none;transition:border-color .2s,box-shadow .2s}
+textarea.in{height:auto;min-height:92px;padding:12px 14px;resize:vertical}
+.in::placeholder{color:#66778A;opacity:1}
+.in:focus{outline:none;border-color:var(--teal);box-shadow:0 0 0 4px rgba(23,140,144,.16)}
+.in[aria-invalid="true"]{border-color:var(--err);box-shadow:0 0 0 4px rgba(184,52,42,.1)}
+.tel{position:relative}
+.tel-pre{position:absolute;top:1.5px;bottom:1.5px;left:1.5px;display:flex;align-items:center;padding:0 12px;border-right:1px solid #DDE4EA;border-radius:12.5px 0 0 12.5px;background:#F2F6F8;font-size:17px;font-weight:700;color:var(--ink);pointer-events:none}
+.tel .in{padding-left:68px}
+.hint{margin-top:6px;font-size:13px;line-height:1.4;color:var(--ink-3)}
+.err{display:flex;align-items:flex-start;gap:6px;margin-top:6px;font-size:14px;font-weight:600;line-height:1.35;color:var(--err)}
+.err .ic{width:16px;height:16px;margin-top:1px;stroke-width:2.2}
+.err[hidden]{display:none}
+.deliv{display:grid;grid-template-columns:40px minmax(0,1fr) 26px;gap:12px;align-items:center;padding:12px 12px 12px 10px;border-radius:18px;background:var(--teal-50);box-shadow:0 0 0 1.5px rgba(23,140,144,.4);font-size:15px;font-weight:700;line-height:1.35}
+.deliv-ic{display:grid;place-items:center;width:40px;height:40px;border-radius:12px;background:#fff;color:var(--teal-ink)}
+.deliv .opt-radio{background:var(--teal);border-color:var(--teal)}
+.deliv .opt-radio .ic{opacity:1;transform:none}
+.addc{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0;border:0;background:none;color:var(--teal-ink);font-size:15.5px;font-weight:700;cursor:pointer;text-decoration:underline;text-decoration-style:dotted;text-underline-offset:4px}
+.addc .ic{width:18px;height:18px;stroke-width:2.2}
+.total{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:4px 12px;margin-top:20px;padding:16px 18px;border-radius:20px;background:var(--surface);box-shadow:0 0 0 1.5px var(--line)}
+.total span{font-size:16px;font-weight:700;color:var(--ink-2)}
+.total b{font-size:32px;font-weight:800;letter-spacing:-.03em;line-height:1}
+.submit{margin-top:14px;grid-template-columns:minmax(0,1fr);padding:10px 18px;font-size:clamp(15px,4.4vw,18px);letter-spacing:.02em;text-wrap:balance}
+.submit>span{grid-column:1}
+.legal{margin-top:12px;font-size:13px;line-height:1.5;color:var(--ink-3);text-align:center}
+
+/* ===== Появление при прокрутке ===== */
+html.mo [data-rv]{opacity:0;transform:translate3d(0,18px,0);transition:opacity .45s var(--ease),transform .45s var(--ease);transition-delay:calc(var(--d,0) * 50ms)}
+html.mo [data-rv].is-vis{opacity:1;transform:none}
+html.mo .hv-prod img{animation:rise .8s var(--ease) both}
+html.mo .ba-wrap{animation:rise .8s var(--ease) both}
+html.mo .ba-wrap:nth-of-type(2){animation-delay:.08s}
+html.mo .ba-wrap:nth-of-type(3){animation-delay:.16s}
+@keyframes rise{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation:none!important;transition:none!important}
+}
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <symbol id="i-cash" viewBox="0 0 24 24"><rect x="2.75" y="6" width="18.5" height="12" rx="2.5"/><circle cx="12" cy="12" r="2.6"/><path d="M6.2 9.4h.01M17.8 14.6h.01"/></symbol>
+  <symbol id="i-truck" viewBox="0 0 24 24"><path d="M2.75 6.5h11v8.75h-11z"/><path d="M13.75 9.25h3.9l3.6 3.7v2.3h-7.5"/><circle cx="6.9" cy="17.4" r="1.85"/><circle cx="17.1" cy="17.4" r="1.85"/></symbol>
+  <symbol id="i-star" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M12 2.6l2.83 5.9 6.47.8-4.77 4.47 1.24 6.43L12 17.07 6.23 20.2l1.24-6.43L2.7 9.3l6.47-.8z"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.6l4.3 4.3L19 7.3"/></symbol>
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+  <symbol id="i-chev" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></symbol>
+  <symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+  <symbol id="i-alert" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7.8v5M12 16.2h.01"/></symbol>
+  <symbol id="i-necklace" viewBox="0 0 24 24"><path d="M5.5 3.5c.4 6.2 3 9.6 6.5 9.6s6.1-3.4 6.5-9.6"/><path d="M12 13.1v1.5"/><path d="M12 14.6l2.2 2.7-2.2 3-2.2-3z"/></symbol>
+  <symbol id="i-top" viewBox="0 0 24 24"><path d="M8.6 3v2.1c0 2 1.5 3.4 3.4 3.4s3.4-1.4 3.4-3.4V3"/><path d="M8.6 3 6.4 4.3v5.3c0 .7-.6 1.4-1.1 1.9V21h13.4v-9.5c-.5-.5-1.1-1.2-1.1-1.9V4.3L15.4 3"/></symbol>
+  <symbol id="i-bra" viewBox="0 0 24 24"><path d="M2.8 9.6c.8 4 3 5.9 5.4 5.9 2 0 3.2-1.3 3.8-3 .6 1.7 1.8 3 3.8 3 2.4 0 4.6-1.9 5.4-5.9"/><path d="M2.8 9.6h18.4"/><path d="M6.4 4.2l1.4 5.4M17.6 4.2l-1.4 5.4"/></symbol>
+  <symbol id="i-mirror" viewBox="0 0 24 24"><circle cx="12" cy="9.4" r="6.2"/><path d="M12 15.6V21M8.6 21h6.8"/><path d="M9.3 7.1a3.4 3.4 0 0 1 2.6-1.4"/></symbol>
+  <symbol id="i-ball" viewBox="0 0 24 24"><circle cx="12" cy="7.3" r="4.3"/><path d="M10.5 5.7a2 2 0 0 1 1.7-.9"/><path d="M7.9 11.3h8.2l-.9 9.4H8.8z"/></symbol>
+  <symbol id="i-snow" viewBox="0 0 24 24"><path d="M12 2.8v18.4M4 7.4l16 9.2M4 16.6l16-9.2"/><path d="M9.7 4.5 12 6.6l2.3-2.1M9.7 19.5 12 17.4l2.3 2.1M4.2 10.4l3 .7.9-3M19.8 13.6l-3-.7-.9 3M4.2 13.6l3-.7.9 3M19.8 10.4l-3 .7-.9-3"/></symbol>
+  <symbol id="i-drop" viewBox="0 0 24 24"><path d="M12 3.2c3.7 4.4 6.1 7.7 6.1 10.8a6.1 6.1 0 0 1-12.2 0c0-3.1 2.4-6.4 6.1-10.8z"/><path d="M9.2 14.6a2.9 2.9 0 0 0 2.4 2.6"/></symbol>
+  <symbol id="i-drope" viewBox="0 0 24 24"><path d="M12 3.2c3.7 4.4 6.1 7.7 6.1 10.8a6.1 6.1 0 0 1-12.2 0c0-3.1 2.4-6.4 6.1-10.8z"/><path d="M13.6 11h-3.1v5.2h3.1M10.5 13.6h2.5"/></symbol>
+  <symbol id="i-form" viewBox="0 0 24 24"><rect x="5.5" y="4" width="13" height="17" rx="2.2"/><path d="M9.5 4V2.8h5V4"/><path d="M8.8 9.4h6.4M8.8 12.9h6.4M8.8 16.4h3.6"/></symbol>
+  <symbol id="i-box" viewBox="0 0 24 24"><path d="M3.5 7.6 12 3.25l8.5 4.35v8.8L12 20.75 3.5 16.4z"/><path d="M3.5 7.6 12 12l8.5-4.4M12 12v8.75"/><path d="M7.7 5.4l8.6 4.4"/></symbol>
+  <symbol id="i-quote" viewBox="0 0 24 24"><path d="M4 18V12.4c0-3.7 1.9-6.1 5.4-7l.7 1.7C8 7.9 7.1 9.3 7 11.3h3V18zm9.6 0V12.4c0-3.7 1.9-6.1 5.4-7l.7 1.7c-2.1.8-3 2.2-3.1 4.2h3V18z"/></symbol>
+</svg>
+
+<div class="page">
+
+<div class="topbar">
+  <span><svg class="ic" aria-hidden="true"><use href="#i-cash"/></svg>Płatność przy odbiorze</span><span class="sr"> · </span><span><svg class="ic" aria-hidden="true"><use href="#i-truck"/></svg>Dostawa 2–3&nbsp;dni robocze</span>
+</div>
+
+<main id="main">
+
+<section class="hero" aria-labelledby="h1">
+  <div class="hv">
+    <div class="hv-prod">
+      <img src="img/mx-hero.webp" width="343" height="560" alt="MAXIDERM" fetchpriority="high" decoding="async">
+    </div>
+    <div class="ba-wrap">
+      <div class="ba ba--przed"><img src="https://static.tildacdn.net/tild3137-3431-4638-a633-313234306466/Gemini_Generated_Ima.webp" width="1680" height="1680" alt="" decoding="async"></div>
+      <span class="ba-tag">PRZED</span>
+    </div>
+    <span class="hv-arrow" aria-hidden="true"><svg class="ic"><use href="#i-arrow"/></svg></span>
+    <div class="ba-wrap">
+      <div class="ba ba--po"><img src="https://static.tildacdn.net/tild3137-3431-4638-a633-313234306466/Gemini_Generated_Ima.webp" width="1680" height="1680" alt="" decoding="async"></div>
+      <span class="ba-tag ba-tag--po">PO</span>
+    </div>
+  </div>
+
+  <p class="rating">
+    <span class="brand">MAXIDERM</span><span aria-hidden="true">·</span>
+    <span class="stars" aria-hidden="true"><svg class="ic"><use href="#i-star"/></svg><svg class="ic"><use href="#i-star"/></svg><svg class="ic"><use href="#i-star"/></svg><svg class="ic"><use href="#i-star"/></svg><svg class="ic"><use href="#i-star"/></svg></span>
+    <span><b>4,9/5</b> (18&nbsp;732 opinie)</span>
+  </p>
+
+  <h1 id="h1">Brodawka zasycha i <em>sama odpada</em></h1>
+  <p class="hero-sub">Szyja, pachy, pod biustem, twarz. Delikatnie, w domu, bez bólu i blizn.</p>
+
+  <div class="price">
+    <s>164&nbsp;zł</s>
+    <strong>74&nbsp;zł</strong>
+    <span class="badge">-50%</span>
+  </div>
+  <p class="price-2">2 opakowania: <b>109&nbsp;zł</b> (drugie tylko za 35&nbsp;zł)</p>
+
+  <button type="button" class="cta cta--shine" id="hero-cta" data-order="hero"><span>ZAMÓW TERAZ</span><i class="cta-ic" aria-hidden="true"><svg class="ic"><use href="#i-arrow"/></svg></i></button>
+
+  <ul class="notes">
+    <li><svg class="ic" aria-hidden="true"><use href="#i-cash"/></svg>Płacisz kurierowi dopiero przy odbiorze</li>
+    <li><span class="dot" aria-hidden="true"></span><span><b>893 kupiło ostatnio</b> · Ostatnie sztuki!</span></li>
+    <li><svg class="ic" aria-hidden="true"><use href="#i-box"/></svg>Ilość produktów w promocji: 11&nbsp;szt.</li>
+  </ul>
+  </section>
+
+<section class="sec pro" aria-labelledby="h-pro">
+  <h2 id="h-pro" data-rv>Profesjonalny środek MAXIDERM</h2>
+  <ul class="ben" data-stagger>
+    <li data-rv><span class="chk" aria-hidden="true"><svg class="ic"><use href="#i-check"/></svg></span><span><b>Skutecznie usuwa brodawki i kurzajki</b> – bez bólu i blizn</span></li>
+    <li data-rv><span class="chk" aria-hidden="true"><svg class="ic"><use href="#i-check"/></svg></span><span><b>Precyzyjny aplikator z kulką ze stali nierdzewnej</b> – bezrozlewne nakładanie bez podrażniania zdrowej skóry</span></li>
+    <li data-rv><span class="chk" aria-hidden="true"><svg class="ic"><use href="#i-check"/></svg></span><span><b>Zero bólu, pieczenia i blizn</b> – mentol chłodzi i łagodzi, a witamina E stymuluje gładką regenerację</span></li>
+    <li data-rv><span class="chk" aria-hidden="true"><svg class="ic"><use href="#i-check"/></svg></span><span><b>Szybki efekt</b> – pierwsze rezultaty widoczne już po kilku zastosowaniach</span></li>
+  </ul>
+</section>
+
+<section class="sec" aria-labelledby="h-zones">
+  <h2 class="sec-h" id="h-zones" data-rv>Ramiączko znowu ociera narośl?</h2>
+  <p class="lead" data-rv>Papillomy i małe narośla przeszkadzają najbardziej tam, gdzie ociera ubranie, ramiączko albo łańcuszek. MAXIDERM nakładasz punktowo:</p>
+  <ul class="zones" data-stagger>
+    <li class="zone" data-rv><span class="zone-ic" aria-hidden="true"><svg class="ic"><use href="#i-necklace"/></svg></span><h3>Szyja</h3><p>pod łańcuszkiem i kołnierzykiem</p></li>
+    <li class="zone" data-rv><span class="zone-ic" aria-hidden="true"><svg class="ic"><use href="#i-top"/></svg></span><h3>Pachy</h3><p>tam, gdzie ocierają ubranie i maszynka</p></li>
+    <li class="zone" data-rv><span class="zone-ic" aria-hidden="true"><svg class="ic"><use href="#i-bra"/></svg></span><h3>Pod biustem</h3><p>na linii biustonosza</p></li>
+    <li class="zone" data-rv><span class="zone-ic" aria-hidden="true"><svg class="ic"><use href="#i-mirror"/></svg></span><h3>Twarz</h3><p>narośl, którą widzisz w lustrze każdego dnia</p></li>
+  </ul>
+</section>
+
+<section class="sec" aria-labelledby="h-types">
+  <h2 class="sec-h" id="h-types" data-rv>Na jakie zmiany działa MAXIDERM?</h2>
+  <div class="types" data-stagger>
+    <figure class="type" data-rv><div class="type-img t1"><img src="https://static.tildacdn.net/tild3461-6331-4930-a633-336538633037/ChatGPT_Image_20__20.png" width="1536" height="1024" alt="" loading="lazy" decoding="async"></div><figcaption>Brodawka wirusowa</figcaption></figure>
+    <figure class="type" data-rv><div class="type-img t2"><img src="https://static.tildacdn.net/tild3461-6331-4930-a633-336538633037/ChatGPT_Image_20__20.png" width="1536" height="1024" alt="" loading="lazy" decoding="async"></div><figcaption>Znamię</figcaption></figure>
+    <figure class="type" data-rv><div class="type-img t3"><img src="https://static.tildacdn.net/tild3461-6331-4930-a633-336538633037/ChatGPT_Image_20__20.png" width="1536" height="1024" alt="" loading="lazy" decoding="async"></div><figcaption>Papula</figcaption></figure>
+    <figure class="type" data-rv><div class="type-img t4"><img src="https://static.tildacdn.net/tild3461-6331-4930-a633-336538633037/ChatGPT_Image_20__20.png" width="1536" height="1024" alt="" loading="lazy" decoding="async"></div><figcaption>Mała brodawka</figcaption></figure>
+    <figure class="type" data-rv><div class="type-img t5"><img src="https://static.tildacdn.net/tild3461-6331-4930-a633-336538633037/ChatGPT_Image_20__20.png" width="1536" height="1024" alt="" loading="lazy" decoding="async"></div><figcaption>Duża brodawka</figcaption></figure>
+    <figure class="type" data-rv><div class="type-img t6"><img src="https://static.tildacdn.net/tild3461-6331-4930-a633-336538633037/ChatGPT_Image_20__20.png" width="1536" height="1024" alt="" loading="lazy" decoding="async"></div><figcaption>Keratoza</figcaption></figure>
+  </div>
+</section>
+
+<section class="sec" aria-labelledby="h-steps">
+  <h2 class="sec-h" id="h-steps" data-rv>Jak stosować? 3 proste kroki</h2>
+  <ol class="steps">
+    <li class="step" data-rv><span class="step-ic" aria-hidden="true"><svg class="ic"><use href="#i-ball"/></svg><span class="step-n">1</span></span><div><h3>Przyłóż kulkę do narośli</h3><p>Płyn trafia tylko na narośl, a zdrowa skóra wokół zostaje nietknięta.</p></div></li>
+    <li class="step" data-rv><span class="step-ic" aria-hidden="true"><svg class="ic"><use href="#i-snow"/></svg><span class="step-n">2</span></span><div><h3>Mentol chłodzi i łagodzi</h3><p>Zamiast pieczenia czujesz przyjemny chłód.</p></div></li>
+    <li class="step" data-rv><span class="step-ic" aria-hidden="true"><svg class="ic"><use href="#i-check"/></svg><span class="step-n">3</span></span><div><h3>Narośl zasycha i sama odpada</h3><p>Pierwsze efekty zobaczysz już po kilku zastosowaniach.</p></div></li>
+  </ol>
+</section>
+
+<section class="sec" aria-labelledby="h-why">
+  <div class="tray" data-rv>
+    <div class="tray-in">
+      <h2 class="sec-h" id="h-why">Dlaczego MAXIDERM to przełom w domowym usuwaniu niedoskonałości?</h2>
+      <div class="mlist" data-stagger>
+        <article class="mitem" data-rv>
+          <div class="mitem-h"><span class="mitem-ic" aria-hidden="true"><svg class="ic"><use href="#i-drop"/></svg></span><h3>Głębokie odcięcie odżywiania korzenia</h3></div>
+          <p>Aktywne enzymy botaniczne wnikają w głębokie warstwy naskórka, odcinając dopływ krwi i nawodnienia do włókniaka lub brodawki. Zmiana zasycha i sama odpada po kilku dniach, bez ryzyka nawrotu w tym samym miejscu.</p>
+        </article>
+        <article class="mitem" data-rv>
+          <div class="mitem-h"><span class="mitem-ic" aria-hidden="true"><svg class="ic"><use href="#i-ball"/></svg></span><h3>Innowacyjna kulka stalowa</h3></div>
+          <p>Chłodzący aplikator rolkowy zapewnia ultra-precyzyjne dozowanie. Płyn trafia wyłącznie na zmianę skórną, chroniąc otaczający, zdrowy naskórek przed zaczerwienieniem i pieczeniem.</p>
+        </article>
+        <article class="mitem" data-rv>
+          <div class="mitem-h"><span class="mitem-ic" aria-hidden="true"><svg class="ic"><use href="#i-drope"/></svg></span><h3>Ochrona przed bliznami i przebarwieniami z witaminą E</h3></div>
+          <p>Zawartość skoncentrowanej witaminy E natychmiast stymuluje naturalną odbudowę tkanek. Po odpadnięciu brodawki skóra pozostaje idealnie gładka, jednolita i bez szpecących śladów.</p>
+        </article>
+        <article class="mitem" data-rv>
+          <div class="mitem-h"><span class="mitem-ic" aria-hidden="true"><svg class="ic"><use href="#i-snow"/></svg></span><h3>Natychmiastowe chłodzenie i ulga dzięki mentolowi</h3></div>
+          <p>Naturalny mentol likwiduje uczucie swędzenia, pieczenia i dyskomfortu podczas całego procesu zasuszania, gwarantując 100% bezbolesny zabieg w domowym zaciszu.</p>
+        </article>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" aria-labelledby="h-cmp">
+  <h2 class="sec-h" id="h-cmp" data-rv>Gabinet czy MAXIDERM w domu?</h2>
+  <p class="lead" data-rv>W gabinecie usunięcie włókniaka laserem kosztuje średnio 459&nbsp;zł. MAXIDERM kosztuje 74&nbsp;zł. Policz sama.</p>
+  <table class="cmp" data-rv>
+    <colgroup><col class="c-l"><col><col></colgroup>
+    <thead>
+      <tr><td></td><th scope="col" class="c-g">W gabinecie</th><th scope="col" class="c-m"><img src="img/mx-hero.webp" width="343" height="560" alt="" loading="lazy" decoding="async">MAXIDERM w domu</th></tr>
+    </thead>
+    <tbody>
+      <tr><th scope="row">Koszt</th><td>średnio 459&nbsp;zł za zabieg</td><td class="c-m">74&nbsp;zł za opakowanie</td></tr>
+      <tr><th scope="row">Czas</th><td>zapisy, dojazd, kolejka</td><td class="c-m">w domu, kiedy chcesz</td></tr>
+      <tr><th scope="row">Zabieg</th><td>laser, wymrażanie lub wypalanie</td><td class="c-m">kulka z płynem i chłodzący mentol</td></tr>
+      <tr><th scope="row">Płatność</th><td>za każdą wizytę</td><td class="c-m">raz, kurierowi przy odbiorze</td></tr>
+    </tbody>
+  </table>
+  <button type="button" class="cta" data-order="gabinet" data-inline-cta><span>ZAMÓW ZA 74 ZŁ</span><i class="cta-ic" aria-hidden="true"><svg class="ic"><use href="#i-arrow"/></svg></i></button>
+</section>
+
+<section class="sec" aria-labelledby="h-exp">
+  <h2 class="sec-h" id="h-exp" data-rv>OPINIA EKSPERTA</h2>
+  <div class="exp" data-rv>
+    <figure class="exp-in" style="margin:0">
+      <div class="exp-who">
+        <img src="https://static.tildacdn.net/tild6262-6139-4433-b438-386332663164/content1.png" width="578" height="550" alt="Dr Karolina Adamska" loading="lazy" decoding="async">
+        <figcaption><p><b>Dr Karolina Adamska,</b> specjalista dermatologii i kosmetologii estetycznej</p></figcaption>
+      </div>
+      <blockquote class="exp-q">
+        <svg class="ic" aria-hidden="true"><use href="#i-quote"/></svg>
+        <p>„Gabinety dermatologiczne często proponują wymrażanie lub wypalanie kwasem, co wiąże się z bólem i ryzykiem powstania blizn. MAXIDERM to bezpieczna i nieinwazyjna alternatywa. Dzięki precyzyjnemu aplikatorowi i botanicznej formule wysuszającej, preparat działa wyłącznie na tkankę patologiczną, usuwając ją u źródła i jednocześnie przyspieszając gojenie. Szczerze polecam go każdemu pacjentowi szukającemu skutecznego rozwiązania w domu.”</p>
+      </blockquote>
+    </figure>
+  </div>
+</section>
+
+<section class="sec" aria-labelledby="h-rev">
+  <h2 class="sec-h" id="h-rev" data-rv>Opinie klientek</h2>
+  <div class="revs">
+    <article class="rev" data-rv>
+      <img class="rev-img" style="object-position:50% 40%" src="https://static.tildacdn.net/tild3761-3732-4536-b537-353836343633/images-8.jpeg" width="447" height="403" alt="Agnieszka · szyja" loading="lazy" decoding="async">
+      <h3 class="rev-h"><b>Agnieszka</b> · szyja</h3>
+      <p>Małe papillomy na szyi wyglądały nieestetycznie i bardzo mnie irytowały. Po kilku dniach stosowania MAXIDERM zaczęły się zmniejszać, a po 7–10 dniach zniknęły całkowicie. Skóra jest idealnie gładka.</p>
+    </article>
+    <article class="rev" data-rv>
+      <img class="rev-img" src="https://static.tildacdn.net/tild6665-3261-4031-a164-666266396265/24jpg.webp" width="1080" height="773" alt="Kamila · pachy" loading="lazy" decoding="async">
+      <h3 class="rev-h"><b>Kamila</b> · pachy</h3>
+      <p>Papillomy pod pachami bardzo mi przeszkadzały – ocierały się o ubrania i czasami nawet bolały. MAXIDERM zaczęłam stosować bez większych nadziei, ale efekt mnie zaskoczył. Po kilku dniach zaczęły wysychać, a po tygodniu już ich nie było. Skóra wygląda normalnie, jakby nigdy nic tam nie było.</p>
+    </article>
+    <article class="rev" data-rv>
+      <img class="rev-img" src="https://static.tildacdn.net/tild3137-3431-4638-a633-313234306466/Gemini_Generated_Ima.webp" width="1680" height="1680" alt="Hanna · szyja" loading="lazy" decoding="async">
+      <h3 class="rev-h"><b>Hanna</b> · szyja</h3>
+      <p>Na szyi miałam kilka wypukłych znamion, które wyglądały bardzo nieestetycznie. Najgorzej było latem – wszystko było widać i czułam się okropnie. Po kilku dniach stosowania MAXIDERM zauważyłam, że zaczęły się zmniejszać i robić jaśniejsze. Po około tygodniu praktycznie zniknęły. Skóra jest teraz gładka, bez śladów. Nie spodziewałam się takiego efektu!</p>
+    </article>
+    <article class="rev" data-rv>
+      <img class="rev-img" style="object-position:50% 72%" src="https://static.tildacdn.net/tild6239-6134-4166-a230-313061353233/22_19b47723-f658-49d.webp" width="1080" height="959" alt="Beata · twarz" loading="lazy" decoding="async">
+      <h3 class="rev-h"><b>Beata</b> · twarz</h3>
+      <p>Znamię na twarzy było moim kompleksem od lat. Zawsze je zakrywałam. Po użyciu MAXIDERM zaczęło się zmniejszać już po kilku dniach, a potem zniknęło całkowicie. W końcu mam czystą skórę i pewność siebie.</p>
+    </article>
+  </div>
+  <button type="button" class="cta" data-order="opinie" data-inline-cta><span>ZAMÓW TERAZ</span><i class="cta-ic" aria-hidden="true"><svg class="ic"><use href="#i-arrow"/></svg></i></button>
+</section>
+
+<section class="sec" id="zestaw" aria-labelledby="h-set">
+  <h2 class="sec-h" id="h-set" data-rv>Wybierz swój zestaw</h2>
+  <div class="sets" role="radiogroup" aria-labelledby="h-set" data-stagger>
+    <label class="set set--top" data-rv>
+      <input type="radio" name="wybor" value="2">
+      <span class="set-flag">NAJCZĘŚCIEJ WYBIERANE</span>
+      <span class="set-media"><img src="img/mx-hero.webp" width="343" height="560" alt="" loading="lazy" decoding="async"><img src="img/mx-hero.webp" width="343" height="560" alt="" loading="lazy" decoding="async"><span class="set-radio" aria-hidden="true"><svg class="ic"><use href="#i-check"/></svg></span></span>
+      <span class="set-name">2 opakowania</span>
+      <span class="set-price"><b>109&nbsp;zł</b><s>148&nbsp;zł</s></span>
+      <span class="set-extra"><b>Drugie opakowanie – tylko 35&nbsp;zł</b></span>
+      <span class="set-extra">54,50&nbsp;zł za sztukę</span>
+      <span class="set-extra">Dla siebie i dla mamy albo na zapas, gdy pojawi się nowa narośl</span>
+    </label>
+    <label class="set" data-rv>
+      <input type="radio" name="wybor" value="1">
+      <span class="set-media"><img src="img/mx-hero.webp" width="343" height="560" alt="" loading="lazy" decoding="async"><span class="set-radio" aria-hidden="true"><svg class="ic"><use href="#i-check"/></svg></span></span>
+      <span class="set-name">1 opakowanie</span>
+      <span class="set-price"><b>74&nbsp;zł</b><s>164&nbsp;zł</s></span>
+    </label>
+  </div>
+  <button type="button" class="cta" data-order="zestaw" data-inline-cta><span>ZAMÓW TERAZ</span><i class="cta-ic" aria-hidden="true"><svg class="ic"><use href="#i-arrow"/></svg></i></button>
+  <p class="under">Płacisz kurierowi przy odbiorze. Bez przedpłaty.</p>
+</section>
+
+<section class="sec" aria-labelledby="h-faq">
+  <h2 class="sec-h" id="h-faq" data-rv>Pytania i odpowiedzi</h2>
+  <div class="faq" data-stagger>
+    <details data-rv><summary>Czy to boli?<span class="faq-ic" aria-hidden="true"><svg class="ic"><use href="#i-chev"/></svg></span></summary>
+      <div class="faq-a"><p>Nie. Zero bólu i pieczenia – naturalny mentol chłodzi i łagodzi. To 100% bezbolesny zabieg w domowym zaciszu.</p></div></details>
+    <details data-rv><summary>Gdzie mogę stosować MAXIDERM?<span class="faq-ic" aria-hidden="true"><svg class="ic"><use href="#i-chev"/></svg></span></summary>
+      <div class="faq-a"><p>Na szyi, pod pachami, pod biustem i na twarzy – punktowo, tylko na narośl.</p></div></details>
+    <details data-rv><summary>Na jakie zmiany działa? A jeśli to znamię?<span class="faq-ic" aria-hidden="true"><svg class="ic"><use href="#i-chev"/></svg></span></summary>
+      <div class="faq-a"><p>MAXIDERM działa na brodawki wirusowe (małe i duże), kurzajki, papillomy, włókniaki, znamiona, papule i keratozy. Płyn trafia wyłącznie na zmianę skórną, a zdrowa skóra wokół zostaje nietknięta.</p>
+        <p class="safe">Jeśli znamię szybko rośnie, zmienia kolor lub krwawi — najpierw pokaż je lekarzowi.</p></div></details>
+    <details data-rv><summary>Kiedy zobaczę efekt?<span class="faq-ic" aria-hidden="true"><svg class="ic"><use href="#i-chev"/></svg></span></summary>
+      <div class="faq-a"><p>Pierwsze efekty widać już po kilku zastosowaniach. Zmiana zasycha i sama odpada po kilku dniach.</p></div></details>
+    <details data-rv><summary>Czy zostanie blizna albo przebarwienie?<span class="faq-ic" aria-hidden="true"><svg class="ic"><use href="#i-chev"/></svg></span></summary>
+      <div class="faq-a"><p>Nie. Witamina E chroni przed bliznami i przebarwieniami. Po odpadnięciu brodawki skóra pozostaje idealnie gładka, jednolita i bez szpecących śladów.</p></div></details>
+    <details data-rv><summary>Czy narośl wróci?<span class="faq-ic" aria-hidden="true"><svg class="ic"><use href="#i-chev"/></svg></span></summary>
+      <div class="faq-a"><p>Zmiana zasycha i sama odpada – bez ryzyka nawrotu w tym samym miejscu. Gdy pojawi się nowa narośl w innym miejscu, aplikator masz pod ręką.</p></div></details>
+    <details data-rv><summary>Kiedy i ile płacę?<span class="faq-ic" aria-hidden="true"><svg class="ic"><use href="#i-chev"/></svg></span></summary>
+      <div class="faq-a"><p>Płacisz kurierowi dopiero przy odbiorze paczki: 74&nbsp;zł za 1 opakowanie albo 109&nbsp;zł za 2 opakowania. Bez przedpłaty i bez podawania karty. Kurier Poczty Polskiej przywozi paczkę w 2–3&nbsp;dni robocze.</p></div></details>
+    <details data-rv><summary>Jak stosować?<span class="faq-ic" aria-hidden="true"><svg class="ic"><use href="#i-chev"/></svg></span></summary>
+      <div class="faq-a"><p>Przyłóż kulkę do narośli i nałóż płyn punktowo. Mentol chłodzi i łagodzi, a narośl zasycha i sama odpada.</p></div></details>
+  </div>
+</section>
+
+<section class="sec" aria-labelledby="h-final">
+  <div class="final" data-rv>
+    <div class="final-top">
+      <div>
+        <h2 id="h-final">Zamów MAXIDERM, zapłać przy odbiorze</h2>
+        <p class="final-prices"><span class="nb">1 opakowanie – <b>74&nbsp;zł</b></span> · <span class="nb">2 opakowania – <b>109&nbsp;zł</b></span></p>
+      </div>
+      <img src="img/mx-hero.webp" width="343" height="560" alt="" loading="lazy" decoding="async">
+    </div>
+    <button type="button" class="cta cta--shine" data-order="final" data-inline-cta><span>ZAMÓW TERAZ</span><i class="cta-ic" aria-hidden="true"><svg class="ic"><use href="#i-arrow"/></svg></i></button>
+    <ul class="final-notes">
+      <li><svg class="ic" aria-hidden="true"><use href="#i-truck"/></svg>Zamów dziś, a paczka będzie u Ciebie za 2–3&nbsp;dni robocze.</li>
+      <li><span class="dot" aria-hidden="true"></span><span><b>Ostatnie sztuki!</b> Ilość produktów w promocji: 11&nbsp;szt.</span></li>
+    </ul>
+  </div>
+</section>
+
+</main>
+
+<section class="thanks" id="dziekujemy" tabindex="-1" aria-labelledby="h-ty" hidden>
+  <div class="thanks-ic" aria-hidden="true"><svg class="ic"><use href="#i-check"/></svg></div>
+  <h2 id="h-ty">Dziękujemy! Przyjęliśmy Twoje zamówienie.</h2>
+  <p class="thanks-sum"><span id="ty-set">2 opakowania</span> · do zapłaty przy odbiorze: <b id="ty-sum">109&nbsp;zł</b></p>
+  <p class="t">Paczka dotrze Pocztą Polską w 2–3&nbsp;dni robocze. Płacisz kurierowi przy odbiorze.</p>
+</section>
+
+<footer class="foot" aria-hidden="true"></footer>
+
+</div><div class="sticky" id="sticky">
+  <button type="button" class="cta cta--shine" data-order="sticky"><span>ZAMÓW TERAZ</span><i class="cta-ic" aria-hidden="true"><svg class="ic"><use href="#i-arrow"/></svg></i></button>
+  <p class="sticky-note">74&nbsp;zł · płatność przy odbiorze</p>
+</div>
+
+<dialog class="order" id="order" aria-labelledby="order-t1">
+  <div class="sheet">
+    <div class="sheet-x"><button type="button" id="order-close" aria-label="Zamknij"><svg class="ic" aria-hidden="true"><use href="#i-close"/></svg></button></div>
+
+    <div class="sheet-head">
+      <p class="promo1" id="order-t1">TYLKO DZIŚ: PROMOCJA SPECJALNA</p>
+      <p class="promo2">OSTATNIE SZTUKI W TEJ CENIE!</p>
+      <div class="stock" aria-hidden="true"><span></span></div>
+      <p class="pay-note"><svg class="ic" aria-hidden="true"><use href="#i-cash"/></svg>Płacisz kurierowi dopiero przy odbiorze.</p>
+    </div>
+
+    <form id="order-form" novalidate autocomplete="on">
+      <fieldset>
+        <legend>Wybierz zestaw:</legend>
+        <label class="opt opt--top">
+          <input type="radio" name="zestaw" value="2" data-value="109" data-items="2" data-label="2 opakowania">
+          <span class="opt-flag">NAJCZĘŚCIEJ WYBIERANE</span>
+          <span class="opt-media"><img src="img/mx-hero.webp" width="343" height="560" alt="" loading="lazy" decoding="async"><img src="img/mx-hero.webp" width="343" height="560" alt="" loading="lazy" decoding="async"></span>
+          <span>
+            <span class="opt-t">2 opakowania – 109&nbsp;zł <s>148&nbsp;zł</s></span>
+            <span class="opt-s" style="display:block"><b>Drugie opakowanie – tylko 35&nbsp;zł</b> · 54,50&nbsp;zł za sztukę</span>
+          </span>
+          <span class="opt-radio" aria-hidden="true"><svg class="ic"><use href="#i-check"/></svg></span>
+        </label>
+        <label class="opt">
+          <input type="radio" name="zestaw" value="1" data-value="74" data-items="1" data-label="1 opakowanie">
+          <span class="opt-media"><img src="img/mx-hero.webp" width="343" height="560" alt="" loading="lazy" decoding="async"></span>
+          <span><span class="opt-t">1 opakowanie – 74&nbsp;zł <s>164&nbsp;zł</s></span></span>
+          <span class="opt-radio" aria-hidden="true"><svg class="ic"><use href="#i-check"/></svg></span>
+        </label>
+      </fieldset>
+
+      <div class="details" id="order-details" hidden>
+        <div class="fields">
+          <div class="f">
+            <label for="f-imie">Imię i nazwisko</label>
+            <input class="in" id="f-imie" name="imie_nazwisko" type="text" autocomplete="name" autocapitalize="words" enterkeyhint="next" placeholder="np. Anna Kowalska" required>
+            <p class="err" id="e-imie_nazwisko" hidden><svg class="ic" aria-hidden="true"><use href="#i-alert"/></svg>Wpisz imię i nazwisko</p>
+          </div>
+          <div class="f">
+            <label for="f-tel">Numer telefonu</label>
+            <div class="tel"><span class="tel-pre" aria-hidden="true">+48</span>
+              <input class="in" id="f-tel" name="telefon" type="tel" inputmode="numeric" autocomplete="tel-national" enterkeyhint="next" placeholder="123 456 789" maxlength="15" required aria-describedby="h-tel" data-hint="h-tel"></div>
+            <p class="hint" id="h-tel">Tylko do kontaktu w sprawie zamówienia.</p>
+            <p class="err" id="e-telefon" hidden><svg class="ic" aria-hidden="true"><use href="#i-alert"/></svg>Wpisz 9 cyfr numeru telefonu</p>
+          </div>
+          <div class="f">
+            <label for="f-ulica">Ulica</label>
+            <input class="in" id="f-ulica" name="ulica" type="text" autocomplete="address-line1" enterkeyhint="next" placeholder="np. Kwiatowa" required>
+            <p class="err" id="e-ulica" hidden><svg class="ic" aria-hidden="true"><use href="#i-alert"/></svg>Uzupełnij to pole</p>
+          </div>
+          <div>
+            <div class="row2">
+              <div class="f">
+                <label for="f-dom">Nr domu</label>
+                <input class="in" id="f-dom" name="nr_domu" type="text" autocomplete="address-line2" enterkeyhint="next" placeholder="12" required>
+              </div>
+              <div class="f">
+                <label for="f-mieszk">Nr mieszkania <span>(opcjonalnie)</span></label>
+                <input class="in" id="f-mieszk" name="nr_mieszkania" type="text" autocomplete="address-line3" enterkeyhint="next" placeholder="5">
+              </div>
+            </div>
+            <p class="err" id="e-nr_domu" hidden><svg class="ic" aria-hidden="true"><use href="#i-alert"/></svg>Uzupełnij to pole</p>
+          </div>
+          <div>
+            <div class="row2 row-pc">
+              <div class="f">
+                <label for="f-kod">Kod pocztowy</label>
+                <input class="in" id="f-kod" name="kod_pocztowy" type="text" inputmode="numeric" autocomplete="postal-code" enterkeyhint="next" placeholder="00-000" maxlength="6" required>
+              </div>
+              <div class="f">
+                <label for="f-miasto">Miejscowość</label>
+                <input class="in" id="f-miasto" name="miejscowosc" type="text" autocomplete="address-level2" enterkeyhint="done" placeholder="np. Kraków" required>
+              </div>
+            </div>
+            <p class="err" id="e-kod_pocztowy" hidden><svg class="ic" aria-hidden="true"><use href="#i-alert"/></svg>Wpisz kod w formacie 00-000</p>
+            <p class="err" id="e-miejscowosc" hidden><svg class="ic" aria-hidden="true"><use href="#i-alert"/></svg>Uzupełnij to pole</p>
+          </div>
+
+          <div class="deliv">
+            <span class="deliv-ic" aria-hidden="true"><svg class="ic"><use href="#i-truck"/></svg></span>
+            <span>Dostawa kurierska (Poczta Polska), 2–3&nbsp;dni robocze</span>
+            <span class="opt-radio" aria-hidden="true"><svg class="ic"><use href="#i-check"/></svg></span>
+          </div>
+
+          <div>
+            <button type="button" class="addc" id="add-comment" aria-controls="comment-wrap" aria-expanded="false"><svg class="ic" aria-hidden="true"><use href="#i-plus"/></svg><span id="add-comment-t">Dodaj komentarz do zamówienia</span></button>
+            <div id="comment-wrap" hidden>
+              <textarea class="in" id="f-kom" name="komentarz" rows="3" aria-labelledby="add-comment-t"></textarea>
+            </div>
+          </div>
+        </div>
+
+        <p class="total" aria-live="polite"><span>Do zapłaty przy odbiorze:</span> <b id="total-sum">109&nbsp;zł</b></p>
+
+        <button type="submit" class="cta submit" id="order-submit" data-sending="Wysyłanie…"><span id="order-submit-t">ZAMAWIAM I PŁACĘ PRZY ODBIORZE</span></button>
+      </div>
+
+      <input type="hidden" name="kwota" value="">
+      <input type="hidden" name="utm_source" value="">
+      <input type="hidden" name="utm_medium" value="">
+      <input type="hidden" name="utm_campaign" value="">
+      <input type="hidden" name="utm_content" value="">
+      <input type="hidden" name="utm_term" value="">
+      <input type="hidden" name="fbclid" value="">
+      <input type="hidden" name="page_url" value="">
+      <input type="hidden" name="event_id" value="">
+    </form>
+  </div>
+</dialog>
+
+<script>
+(function () {
+  'use strict';
+  var doc = document, root = doc.documentElement;
+  var MOTION = root.classList.contains('mo');
+
+  /* ---------- Пиксель ----------
+     PROGRAMISTA: в прототипе события только пишутся в консоль и никуда не уходят.
+     На боевом сайте, после подключения кода пикселя в <head>, заменить тело функции на:
+       if (window.fbq) fbq('track', name, params || {}, eventId ? { eventID: eventId } : undefined);
+  */
+  function track(name, params, eventId) {
+    if (window.console && console.info) console.info('[prototyp] Pixel:', name, params || {}, eventId || '');
+  }
+  /* PROGRAMISTA: PageView шлёт сам код пикселя в <head> (fbq('track','PageView')), здесь — только для наглядности. */
+  track('PageView');
+
+  /* ---------- UTM и fbclid в скрытые поля ---------- */
+  var form = doc.getElementById('order-form');
+  try {
+    var qs = new URLSearchParams(location.search);
+    ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term', 'fbclid'].forEach(function (k) {
+      if (form.elements[k]) form.elements[k].value = qs.get(k) || '';
+    });
+    form.elements.page_url.value = location.href;
+    /* PROGRAMISTA: если сайт многостраничный — сохранить эти значения в sessionStorage при первом заходе и брать оттуда. */
+  } catch (e) {}
+
+  /* ---------- Появление блоков при прокрутке ---------- */
+  doc.querySelectorAll('[data-stagger]').forEach(function (g) {
+    var i = 0;
+    Array.prototype.forEach.call(g.children, function (c) { if (c.hasAttribute('data-rv')) c.style.setProperty('--d', i++); });
+  });
+  if (MOTION) {
+    var rio = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
+        if (e.isIntersecting) { e.target.classList.add('is-vis'); rio.unobserve(e.target); }
+      });
+    }, { rootMargin: '0px 0px 15% 0px', threshold: 0 });
+    doc.querySelectorAll('[data-rv]').forEach(function (el) { rio.observe(el); });
+  }
+
+  /* ---------- Липкая кнопка ---------- */
+  var sticky = doc.getElementById('sticky');
+  var heroCta = doc.getElementById('hero-cta');
+  var st = { past: false, modal: false, done: false };
+  var inlineOn = new Set();
+  function syncSticky() {
+    var on = st.past && inlineOn.size === 0 && !st.modal && !st.done;
+    sticky.classList.toggle('is-on', on);
+  }
+  new IntersectionObserver(function (entries) {
+    var e = entries[entries.length - 1];
+    st.past = !e.isIntersecting && e.boundingClientRect.top < 0;
+    syncSticky();
+  }).observe(heroCta);
+  var cio = new IntersectionObserver(function (entries) {
+    entries.forEach(function (e) { if (e.isIntersecting) inlineOn.add(e.target); else inlineOn.delete(e.target); });
+    syncSticky();
+  });
+  doc.querySelectorAll('[data-inline-cta]').forEach(function (b) { cio.observe(b); });
+
+  /* ---------- Выбор набора на странице (блок 9) ---------- */
+  var pick = null;
+  var pickRadios = doc.querySelectorAll('input[name="wybor"]');
+  pickRadios.forEach(function (r) {
+    r.addEventListener('change', function () {
+      pick = r.value;
+      pickRadios.forEach(function (x) { x.closest('.set').classList.toggle('is-sel', x.checked); });
+    });
+  });
+
+  /* ---------- Окно заказа ---------- */
+  var dlg = doc.getElementById('order');
+  var hasDialog = typeof dlg.showModal === 'function';
+  var details = doc.getElementById('order-details');
+  var optRadios = form.querySelectorAll('input[name="zestaw"]');
+  var totalSum = doc.getElementById('total-sum');
+  var pushed = false;
+
+  function currentSet() {
+    var r = form.querySelector('input[name="zestaw"]:checked');
+    return r ? { value: +r.dataset.value, items: +r.dataset.items, label: r.dataset.label, key: r.value } : null;
+  }
+  function onSetChange() {
+    optRadios.forEach(function (r) { r.closest('.opt').classList.toggle('is-sel', r.checked); });
+    var s = currentSet();
+    if (!s) return;
+    totalSum.textContent = s.value + ' zł';
+    form.elements.kwota.value = s.value;
+    if (details.hidden) {
+      details.hidden = false;
+      if (MOTION) { details.classList.remove('appear'); void details.offsetWidth; details.classList.add('appear'); }
+    }
+  }
+  function setSet(key) {
+    optRadios.forEach(function (r) { r.checked = (r.value === key); });
+    onSetChange();
+  }
+  optRadios.forEach(function (r) { r.addEventListener('change', onSetChange); });
+
+  function openOrder(src) {
+    if (dlg.hasAttribute('open')) return;
+    /* Окно из блока 9 — с отмеченной там карточкой. Из других кнопок — без выбора (если человек ещё не выбрал). */
+    if (pick && (src === 'zestaw' || !currentSet())) setSet(pick);
+    if (hasDialog) dlg.showModal(); else dlg.setAttribute('open', '');
+    root.classList.add('lock');
+    st.modal = true; syncSticky();
+    try { history.pushState({ mxOrder: 1 }, ''); pushed = true; } catch (e) {}
+    /* PROGRAMISTA: InitiateCheckout — при открытии окна заказа (любая кнопка ZAMÓW).
+       value — сумма выбранного набора: 74 или 109 PLN; если набор ещё не выбран — 74 (цена 1 упаковки). */
+    var s = currentSet();
+    track('InitiateCheckout', { value: s ? s.value : 74, currency: 'PLN', num_items: s ? s.items : 1, content_name: 'MAXIDERM' });
+  }
+  function onClosed() {
+    root.classList.remove('lock');
+    st.modal = false; syncSticky();
+    if (pushed) { pushed = false; try { history.back(); } catch (e) {} }
+  }
+  function closeOrder() {
+    if (!dlg.hasAttribute('open')) return;
+    if (hasDialog) dlg.close(); else { dlg.removeAttribute('open'); onClosed(); }
+  }
+  if (hasDialog) dlg.addEventListener('close', onClosed);
+  /* Кнопка «назад» на телефоне закрывает окно, а не уводит со страницы. */
+  window.addEventListener('popstate', function () { if (dlg.hasAttribute('open')) { pushed = false; closeOrder(); } });
+  doc.getElementById('order-close').addEventListener('click', closeOrder);
+  dlg.addEventListener('click', function (e) { if (e.target === dlg) closeOrder(); });
+  doc.querySelectorAll('[data-order]').forEach(function (b) {
+    b.addEventListener('click', function () { openOrder(b.getAttribute('data-order')); });
+  });
+
+  /* ---------- Маски телефона (+48, 9 цифр) и индекса (00-000) ---------- */
+  function mask(el, maxDigits, fmt, normalize) {
+    el.addEventListener('input', function () {
+      var pos = el.selectionStart == null ? el.value.length : el.selectionStart;
+      var before = el.value.slice(0, pos).replace(/\D/g, '').length;
+      var d = el.value.replace(/\D/g, '');
+      if (normalize) { var n = normalize(d, before); d = n.d; before = n.before; }
+      d = d.slice(0, maxDigits);
+      before = Math.min(before, d.length);
+      var out = fmt(d);
+      if (out !== el.value) {
+        el.value = out;
+        var i = 0, seen = 0;
+        while (i < out.length && seen < before) { if (/\d/.test(out.charAt(i))) seen++; i++; }
+        try { if (doc.activeElement === el) el.setSelectionRange(i, i); } catch (e) {}
+      }
+      if (el.getAttribute('aria-invalid') === 'true') validate(el);
+    });
+  }
+  var tel = form.elements.telefon, kod = form.elements.kod_pocztowy;
+  mask(tel, 9, function (d) { return d.replace(/(\d{3})(?=\d)/g, '$1 '); }, function (d, before) {
+    /* вставили номер целиком: +48 600 100 200, 0048…, 48… — убираем код страны */
+    if (d.length > 9 && d.indexOf('0048') === 0) return { d: d.slice(4), before: Math.max(0, before - 4) };
+    if (d.length > 9 && d.indexOf('48') === 0) return { d: d.slice(2), before: Math.max(0, before - 2) };
+    return { d: d, before: before };
+  });
+  mask(kod, 5, function (d) { return d.length > 2 ? d.slice(0, 2) + '-' + d.slice(2) : d; });
+
+  /* ---------- Проверка полей ---------- */
+  var rules = {
+    imie_nazwisko: function (v) { return /\S+\s+\S+/.test(v.trim()); },
+    telefon: function (v) { return v.replace(/\D/g, '').length === 9; },
+    ulica: function (v) { return v.trim().length >= 2; },
+    nr_domu: function (v) { return v.trim().length >= 1; },
+    kod_pocztowy: function (v) { return /^\d{2}-\d{3}$/.test(v.trim()); },
+    miejscowosc: function (v) { return v.trim().length >= 2; }
+  };
+  var checked = Object.keys(rules).map(function (k) { return form.elements[k]; });
+  function validate(el) {
+    var ok = rules[el.name](el.value);
+    var err = doc.getElementById('e-' + el.name);
+    el.setAttribute('aria-invalid', ok ? 'false' : 'true');
+    if (err) err.hidden = ok;
+    var ids = [el.dataset.hint, ok ? null : 'e-' + el.name].filter(Boolean).join(' ');
+    if (ids) el.setAttribute('aria-describedby', ids); else el.removeAttribute('aria-describedby');
+    return ok;
+  }
+  checked.forEach(function (el) {
+    el.addEventListener('blur', function () { if (el.value.trim() !== '' || form.dataset.tried) validate(el); });
+    el.addEventListener('input', function () { if (el.getAttribute('aria-invalid') === 'true') validate(el); });
+  });
+
+  /* ---------- Комментарий к заказу ---------- */
+  var addc = doc.getElementById('add-comment'), cwrap = doc.getElementById('comment-wrap');
+  addc.addEventListener('click', function () {
+    cwrap.hidden = false; addc.setAttribute('aria-expanded', 'true');
+    form.elements.komentarz.focus();
+  });
+
+  /* ---------- Отправка ---------- */
+  var submitBtn = doc.getElementById('order-submit'), submitT = doc.getElementById('order-submit-t');
+  var submitText = submitT.textContent, sending = false;
+
+  function sendOrder(formData) {
+    /* PROGRAMISTA: здесь отправка заказа на сервер. Например:
+         return fetch('/api/order', { method: 'POST', body: formData })
+           .then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); });
+       Lead шлём только после ответа «заказ сохранён» (см. ниже), не по нажатию кнопки.
+       В прототипе заказ никуда не уходит: имитация ответа через 0,9 с. */
+    return new Promise(function (resolve) { setTimeout(resolve, 900); });
+  }
+
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    if (sending) return;
+    var s = currentSet();
+    if (!s) { optRadios[0].focus(); return; }
+    form.dataset.tried = '1';
+    var first = null;
+    checked.forEach(function (el) { if (!validate(el) && !first) first = el; });
+    if (first) {
+      first.focus({ preventScroll: true });
+      first.scrollIntoView({ block: 'center', behavior: MOTION ? 'smooth' : 'auto' });
+      return;
+    }
+    sending = true;
+    submitBtn.disabled = true;
+    submitT.textContent = submitBtn.getAttribute('data-sending');
+    var eventId = 'mx-' + Date.now().toString(36) + '-' + Math.random().toString(36).slice(2, 8);
+    form.elements.event_id.value = eventId;
+
+    sendOrder(new FormData(form)).then(function () {
+      /* PROGRAMISTA: Lead — только здесь, после успешного сохранения заказа. value 74 или 109, валюта PLN. */
+      track('Lead', { value: s.value, currency: 'PLN', num_items: s.items, content_name: 'MAXIDERM' }, eventId);
+      showThanks(s);
+    }).catch(function () {
+      sending = false;
+      submitBtn.disabled = false;
+      submitT.textContent = submitText;
+      /* PROGRAMISTA: при ошибке данные формы не стираем; текст сообщения об ошибке согласовать с Вадимом. */
+    });
+  });
+
+  /* ---------- Страница «спасибо» ---------- */
+  function showThanks(s) {
+    st.done = true;
+    closeOrder();
+    doc.getElementById('ty-set').textContent = s.label;
+    doc.getElementById('ty-sum').textContent = s.value + ' zł';
+    doc.getElementById('main').hidden = true;
+    var ty = doc.getElementById('dziekujemy');
+    ty.hidden = false;
+    window.scrollTo(0, 0);
+    try { ty.focus({ preventScroll: true }); } catch (e) { ty.focus(); }
+    syncSticky();
+    /* PROGRAMISTA: на боевом сайте — переход на /dziekujemy?zestaw=1|2 (там PageView пикселя). */
+  }
+})();
+</script>
+</body>
+</html>
