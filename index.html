@@ -23,25 +23,6 @@
 (function(){try{if(window.matchMedia&&matchMedia('(prefers-reduced-motion: no-preference)').matches&&'IntersectionObserver' in window){document.documentElement.classList.add('mo')}}catch(e){}})();
 </script>
 
-<!--
-  PROGRAMISTA: Meta Pixel. В прототипе выключен (весь блок закомментирован), чтобы прототип не слал события.
-  Номера пикселей — из описи текущего сайта: 1444521927225320 и 1404380998408334.
-  Перед запуском сверить с кодом текущей страницы maxiderm-polska.shop (DevTools, поиск fbq('init').
-  Подключить на всех страницах, включая страницу «спасибо».
-  PageView — при загрузке любой страницы (строка fbq('track','PageView') ниже).
-  InitiateCheckout и Lead — см. функцию track() в скрипте внизу страницы.
-  Событие, на которое сейчас оптимизированы группы MAXIDERM (Lead / Purchase / своё), уточнить у Вадима:
-  новый сайт должен слать то же событие с тем же именем.
-  Если на старом сайте есть Conversions API — передавать на сервер то же event_id (скрытое поле event_id) для дедупликации.
-
-<script>
-!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
-fbq('init', '1444521927225320');
-fbq('init', '1404380998408334');
-fbq('track', 'PageView');
-</script>
-<noscript><img height="1" width="1" style="display:none" alt="" src="https://www.facebook.com/tr?id=1444521927225320&amp;ev=PageView&amp;noscript=1"></noscript>
--->
 <style>
 /* ===== Токены. Палитра — от упаковки: сталь-голубой и бирюза, тёплый светлый фон, тёмно-синий текст.
    Один акцент — тёплый оранжевый, только кнопки заказа и метки акции. =====
